@@ -13,12 +13,19 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-:root:not([data-theme=dark]){--mut:#374151;--line:#c5cad1}:root:not([data-theme=dark]) .fig{--mut:#374151}
-:root:not([data-theme=dark]) .info label,:root:not([data-theme=dark]) .lbl,:root:not([data-theme=dark]) .sbody label,:root:not([data-theme=dark]) .colsel span,:root:not([data-theme=dark]) .csel{color:#111827;font-weight:600}
-:root:not([data-theme=dark]) .leg,:root:not([data-theme=dark]) .legend{color:#1f2937}
-:root:not([data-theme=dark]) .row .n{color:#1f2937}
-:root:not([data-theme=dark]) .sw button:not(.on){color:#1f2937;border-color:#9aa2ae}
-:root:not([data-theme=dark]) input::placeholder,:root:not([data-theme=dark]) textarea::placeholder{color:#4b5563;opacity:1}
+:root[data-theme=light]{--mut:#374151;--line:#c5cad1}:root[data-theme=light] .fig{--mut:#374151}
+:root[data-theme=light] .info label,:root[data-theme=light] .lbl,:root[data-theme=light] .sbody label,:root[data-theme=light] .colsel span,:root[data-theme=light] .csel{color:#111827;font-weight:600}
+:root[data-theme=light] .leg,:root[data-theme=light] .legend{color:#1f2937}
+:root[data-theme=light] .row .n{color:#1f2937}
+:root[data-theme=light] .sw button:not(.on){color:#1f2937;border-color:#9aa2ae}
+:root[data-theme=light] input::placeholder,:root[data-theme=light] textarea::placeholder{color:#4b5563;opacity:1}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--mut:#374151;--line:#c5cad1}:root:not([data-theme]) .fig{--mut:#374151}
+:root:not([data-theme]) .info label,:root:not([data-theme]) .lbl,:root:not([data-theme]) .sbody label,:root:not([data-theme]) .colsel span,:root:not([data-theme]) .csel{color:#111827;font-weight:600}
+:root:not([data-theme]) .leg,:root:not([data-theme]) .legend{color:#1f2937}
+:root:not([data-theme]) .row .n{color:#1f2937}
+:root:not([data-theme]) .sw button:not(.on){color:#1f2937;border-color:#9aa2ae}
+:root:not([data-theme]) input::placeholder,:root:not([data-theme]) textarea::placeholder{color:#4b5563;opacity:1}
+}
 :root[data-theme=dark] .fig{border:3px solid #2d3238}
 </style>
 </head>

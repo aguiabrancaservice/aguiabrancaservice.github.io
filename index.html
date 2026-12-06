@@ -13,6 +13,19 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root[data-theme=light]{--mut:#374151;--line:#c5cad1}
+:root[data-theme=light] .info label,:root[data-theme=light] .lbl,:root[data-theme=light] .colsel span,:root[data-theme=light] .obs label{color:#111827!important;font-weight:600}
+:root[data-theme=light] .leg{color:#1f2937}
+:root[data-theme=light] .row .n,:root[data-theme=light] .med .n{color:#1f2937}
+:root[data-theme=light] .sw button:not(.on){color:#1f2937;border-color:#9aa2ae}
+:root[data-theme=light] input::placeholder,:root[data-theme=light] textarea::placeholder{color:#4b5563;opacity:1}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--mut:#374151;--line:#c5cad1}
+:root:not([data-theme]) .info label,:root:not([data-theme]) .lbl,:root:not([data-theme]) .colsel span,:root:not([data-theme]) .obs label{color:#111827!important;font-weight:600}
+:root:not([data-theme]) .leg{color:#1f2937}
+:root:not([data-theme]) .row .n,:root:not([data-theme]) .med .n{color:#1f2937}
+:root:not([data-theme]) .sw button:not(.on){color:#1f2937;border-color:#9aa2ae}
+:root:not([data-theme]) input::placeholder,:root:not([data-theme]) textarea::placeholder{color:#4b5563;opacity:1}
+}
 </style>
 </head>
 <body>
@@ -117,7 +130,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
   <div class="obs prob"><label style="font-size:12px;color:var(--red,#dc2626);text-transform:uppercase;font-weight:700">Avaria (itens marcados X)</label><ul id="probList"></ul></div>
   <div class="obs"><label style="font-size:12px;color:var(--mut);text-transform:uppercase">Observações gerais</label><textarea id="f_obs" placeholder="Descreva avarias, pendências, etc."></textarea></div>
   <div id="msg"></div>
-<div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Versão 10 · 06/12/2026</div>
+<div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Versão 11 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
