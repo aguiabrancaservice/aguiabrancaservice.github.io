@@ -147,7 +147,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
   <div class="edt editbar" id="editbar"><button class="btn" id="bAddChk">+ Novo bloco de conferência</button><button class="btn" id="bAddSvc">+ Novo serviço</button><button class="btn" id="bReset">Restaurar lista original</button></div>
   <div id="rest"></div>
   <div id="msg"></div>
-  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 2 · 06/12/2026</div>
+  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 3 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
@@ -624,9 +624,8 @@ var KEY="conf_v1";
 var DEF=[
  {id:"gar",type:"gar",title:"Garantia de fábrica"},
  {id:"rev",type:"svc",title:"Revisão",ex:["dat","km"]},{id:"vip",type:"svc",title:"VIP / Polimento",ex:[]},{id:"pin",type:"svc",title:"Pintura",ex:[]},{id:"pne",type:"svc",title:"Troca de pneus",ex:[]},{id:"bat",type:"svc",title:"Troca de bateria",ex:[]},{id:"mar",type:"svc",title:"Martelinho de ouro",ex:[]},{id:"par",type:"svc",title:"Troca do para-brisa",ex:[]},
- {id:"c1",type:"chk",title:"Conferência: revisão | mecânica | pintura",items:[{id:"rev",t:"Revisão"},{id:"pin",t:"Pintura"},{id:"mar",t:"Martelinho"},{id:"hig",t:"Higienização"},{id:"pne",t:"Pneus"}]},
- {id:"c2",type:"chk",title:"Conferência do vendedor — entrega",items:[{id:"man",t:"Manual & chave reserva"},{id:"car",t:"Carregador"}]}];
-var ORIG=JSON.stringify(DEF),BL=JSON.parse(ORIG),EDIT=false,SKEY="conf_struct_v1";
+ {id:"cv",type:"chk",title:"Conferência - Vendedor",items:[{id:"gar",t:"Veículo na garantia de fábrica?"},{id:"rev",t:"Necessário realizar revisão?"},{id:"pin",t:"Necessita de pintura?"},{id:"mar",t:"Necessita de martelinho?"},{id:"hig",t:"Necessita de higienização?"},{id:"pne",t:"Necessita de troca de pneus?"},{id:"man",t:"Manual e chave reserva"},{id:"car",t:"Carregador"}]}];
+var ORIG=JSON.stringify(DEF),BL=JSON.parse(ORIG),EDIT=false,SKEY="conf_struct_v2";
 try{var _st=localStorage.getItem(SKEY);if(_st){var _a=JSON.parse(_st);if(Array.isArray(_a))BL=_a;}}catch(e){}
 function saveStruct(){try{localStorage.setItem(SKEY,JSON.stringify(BL))}catch(e){}}
 function newId(){return"n"+Date.now().toString(36)+Math.floor(Math.random()*1e4);}
