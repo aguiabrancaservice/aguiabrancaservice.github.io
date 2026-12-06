@@ -160,7 +160,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
   <div class="edt editbar" id="editbar"><button class="btn" id="bAddChk">+ Novo bloco de conferência</button><button class="btn" id="bAddSvc">+ Novo serviço</button><button class="btn" id="bReset">Restaurar lista original</button></div>
   <div id="rest"></div>
   <div id="msg"></div>
-  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 14 · 06/12/2026</div>
+  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 15 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
@@ -868,7 +868,6 @@ function makePdf(){
  d.marks.forEach(function(m){var c=hex(TCOL[m.k]||"#111111");doc.setFillColor(c[0],c[1],c[2]);doc.setDrawColor(255,255,255);doc.setLineWidth(0.4);doc.circle(ox+m.x*sc,oy+m.y*sc,3.2,"FD");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text(m.k,ox+m.x*sc,oy+m.y*sc+1,{align:"center"});});
  y=oy+fh+1;doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(110,115,128);doc.text(TOOLS.map(function(t){return t[0]+" - "+t[1]}).join("     "),M+2,y+2);y+=6;doc.setTextColor(30,30,30);
  if(d.obs){bar("Observações");doc.setFont("helvetica","normal");doc.setFontSize(9);doc.splitTextToSize(d.obs,CW-4).forEach(function(l){need(5);doc.text(l,M+2,y+3.5);y+=4.5;});y+=3;}
- need(30);y+=14;[[d.f.vend,"Vendedor"],[d.f.cli,"Cliente"]].forEach(function(s,i){var x=M+i*(CW/2)+4,w=CW/2-14;doc.setDrawColor(60,60,60);doc.setLineWidth(0.3);doc.line(x,y,x+w,y);doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(30,30,30);if(s[0])doc.text(s[0],x+w/2,y-1.5,{align:"center"});doc.setTextColor(110,115,128);doc.text(s[1],x+w/2,y+4,{align:"center"});});
  return doc;
 }
 async function exportPdf(mode){
