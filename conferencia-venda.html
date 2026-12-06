@@ -770,13 +770,9 @@ function buildConf(){
   }
   secs.appendChild(sec);
  });
- var tot=h("div",{cls:"obs wide total"},[h("span",{text:"Total dos serviços"}),h("span",{id:"tot",text:"R$ 0,00"})]);
 
  rest.appendChild(figCard());
- var pc=h("div",{cls:"pend"});pc.appendChild(h("h3",{text:"Detalhar as pendências"}));
- pc.appendChild(h("ul",{cls:"auto",id:"autoPend"}));
- d.pend.forEach(function(_,i){pc.appendChild(h("div",{cls:"ln"},[h("b",{text:(i+1)+"."}),inp(d.pend,i)]));});
- rest.appendChild(pc);rest.appendChild(obsCard());
+ rest.appendChild(obsCard());
  renderPend();
 }
 function bad(it,v){return v==="ok"?!!it.inv:v==="x"?!it.inv:false;}
@@ -861,9 +857,6 @@ function makePdf(){
  });
  d.marks.forEach(function(m){var c=hex(TCOL[m.k]||"#111111");doc.setFillColor(c[0],c[1],c[2]);doc.setDrawColor(255,255,255);doc.setLineWidth(0.4);doc.circle(ox+m.x*sc,oy+m.y*sc,3.2,"FD");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text(m.k,ox+m.x*sc,oy+m.y*sc+1,{align:"center"});});
  y=oy+fh+1;doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(110,115,128);doc.text(TOOLS.map(function(t){return t[0]+" - "+t[1]}).join("     "),M+2,y+2);y+=6;doc.setTextColor(30,30,30);
- bar("Detalhar as pendências");var p=pendItems();
- if(p.length){doc.setFont("helvetica","normal");doc.setFontSize(8.5);p.forEach(function(t){need(5);doc.text("- Pendente: "+t,M+2,y+3.5);y+=5;});y+=1;}
- d.pend.forEach(function(t,i){need(7);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text((i+1)+".",M+2,y+4.5);var l=doc.splitTextToSize(t||"",CW-14);doc.text(l[0]||"",M+9,y+4.5);doc.setDrawColor(190,195,202);doc.setLineWidth(0.2);doc.line(M+8,y+5.6,M+CW,y+5.6);y+=7;});y+=2;
  if(d.obs){bar("Observações");doc.setFont("helvetica","normal");doc.setFontSize(9);doc.splitTextToSize(d.obs,CW-4).forEach(function(l){need(5);doc.text(l,M+2,y+3.5);y+=4.5;});y+=3;}
  need(30);y+=14;[[d.f.vend,"Vendedor"],[d.f.cli,"Cliente"]].forEach(function(s,i){var x=M+i*(CW/2)+4,w=CW/2-14;doc.setDrawColor(60,60,60);doc.setLineWidth(0.3);doc.line(x,y,x+w,y);doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(30,30,30);if(s[0])doc.text(s[0],x+w/2,y-1.5,{align:"center"});doc.setTextColor(110,115,128);doc.text(s[1],x+w/2,y+4,{align:"center"});});
  return doc;
