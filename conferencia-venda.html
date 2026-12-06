@@ -27,6 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-ap
 :root:not([data-theme]) input::placeholder,:root:not([data-theme]) textarea::placeholder{color:#4b5563;opacity:1}
 }
 :root[data-theme=dark] .fig{border:3px solid #2d3238}
+.clrf{font:600 13px system-ui;min-height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.clrfrow{grid-column:1/-1;display:flex;justify-content:flex-end}@media print{.clrfrow{display:none!important}}
 </style>
 </head>
 <body>
@@ -160,7 +161,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
   <div class="edt editbar" id="editbar"><button class="btn" id="bAddChk">+ Novo bloco de conferência</button><button class="btn" id="bAddSvc">+ Novo serviço</button><button class="btn" id="bReset">Restaurar lista original</button></div>
   <div id="rest"></div>
   <div id="msg"></div>
-  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 16 · 06/12/2026</div>
+  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 17 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
@@ -750,7 +751,7 @@ function buildConf(){
  i2.appendChild(fld("Data prevista de entrega",inp(d.f,"dent",{type:"date"})));
  var i3=h("div",{cls:"info",style:"margin-top:8px"});
  i3.appendChild(fld("Nome do vendedor",inp(d.f,"vend")));
- top.appendChild(i1);top.appendChild(i2);top.appendChild(i3);
+ var cfr=h("div",{cls:"clrfrow",style:"margin-top:8px"});var cfb=h("button",{type:"button",cls:"clrf",text:"Limpar campos"});cfb.onclick=function(){if(cfb.dataset.c!=="1"){cfb.dataset.c="1";cfb.textContent="Confirmar?";setTimeout(function(){cfb.dataset.c="";cfb.textContent="Limpar campos"},3000);return;}["vei","placa","km","cli","tel","dven","dent","vend"].forEach(function(k){d.f[k]=""});save();buildTab();};cfr.appendChild(cfb); top.appendChild(i1);top.appendChild(i2);top.appendChild(i3);top.appendChild(cfr);
  $("leg").innerHTML=EDIT?"<b>Modo de edição:</b> renomeie, mude a ordem (▲ ▼), acrescente ou remova blocos e itens. Toque em <b>Concluir edição</b> ao terminar.":"Conferência: <b>S</b> (sim), <b>N</b> (não) ou <b>—</b> (não se aplica). Toque de novo para desmarcar.";
  document.body.classList.toggle("editing",EDIT);
  BL.forEach(function(bl,bi){
