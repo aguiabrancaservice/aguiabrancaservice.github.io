@@ -145,7 +145,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
   <div class="edt editbar" id="editbar"><button class="btn" id="bAddChk">+ Novo bloco de conferência</button><button class="btn" id="bAddSvc">+ Novo serviço</button><button class="btn" id="bReset">Restaurar lista original</button></div>
   <div id="rest"></div>
   <div id="msg"></div>
-  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 5 · 06/12/2026</div>
+  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 6 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
@@ -771,7 +771,7 @@ function buildConf(){
   secs.appendChild(sec);
  });
  var tot=h("div",{cls:"obs wide total"},[h("span",{text:"Total dos serviços"}),h("span",{id:"tot",text:"R$ 0,00"})]);
- rest.appendChild(tot);
+
  rest.appendChild(figCard());
  var pc=h("div",{cls:"pend"});pc.appendChild(h("h3",{text:"Detalhar as pendências"}));
  pc.appendChild(h("ul",{cls:"auto",id:"autoPend"}));
@@ -834,7 +834,7 @@ function makePdf(){
  cells([["Nome do vendedor",d.f.vend]],1);
  function res(v,it){var G=[22,163,74],Rd=[220,38,38];return v==="ok"?["S",bad(it,v)?Rd:G]:v==="x"?["N",bad(it,v)?Rd:G]:v==="na"?["-",[110,115,128]]:["",[30,30,30]];}
  var total=0,inSvc=false;
- function endSvc(){if(!inSvc)return;inSvc=false;need(9);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(30,30,30);doc.text("Total dos serviços: "+brl(total).replace(/\u00a0/g," "),M+CW-2,y+6,{align:"right"});y+=10;}
+ function endSvc(){if(!inSvc)return;inSvc=false;y+=4;}
  BL.forEach(function(bl){
   if(bl.type!=="svc")endSvc();
   if(bl.type==="gar"){bar(bl.title);var gp=["SIM"];if(d.g.anos)gp.push(d.g.anos+" ano(s)");if(d.g.ini)gp.push("início "+dbr(d.g.ini));
