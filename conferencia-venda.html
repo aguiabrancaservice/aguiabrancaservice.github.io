@@ -160,7 +160,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
   <div class="edt editbar" id="editbar"><button class="btn" id="bAddChk">+ Novo bloco de conferência</button><button class="btn" id="bAddSvc">+ Novo serviço</button><button class="btn" id="bReset">Restaurar lista original</button></div>
   <div id="rest"></div>
   <div id="msg"></div>
-  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 15 · 06/12/2026</div>
+  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 16 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
@@ -770,7 +770,7 @@ function buildConf(){
     else body=h("div",{cls:"hint",text:o.on==="n"?"Não será feito.":"Aguardando resposta."});sec.appendChild(body);}
    else sec.appendChild(h("div",{cls:"hint",text:"Serviço: Sim/Não, fornecedor e valor."}));
   }else{
-   if(!EDIT){var hd2=h("h2",{},[h("span",{text:bl.title})]);sec.appendChild(hd2);}
+   if(!EDIT){var hd2=h("h2",{},[h("span",{text:bl.title})]);var lb=h("button",{type:"button",text:"Limpar"});lb.onclick=function(){if(lb.dataset.c!=="1"){lb.dataset.c="1";lb.textContent="Confirmar?";setTimeout(function(){lb.dataset.c="";lb.textContent="Limpar"},3000);return;}bl.items.forEach(function(it){delete d.chk[it.id]});save();buildTab();};hd2.appendChild(lb);sec.appendChild(hd2);}
    bl.items.forEach(function(it,i){
     if(EDIT){var er=h("div",{cls:"row erow","data-id":it.id});er.appendChild(h("span",{cls:"n",text:i+1}));var ei=h("input",{cls:"eitem"});ei.value=it.t;ei.onchange=function(){it.t=ei.value.trim()||it.t;saveStruct();renderPend();};er.appendChild(ei);
      var bu=h("button",{type:"button",cls:"edt mv",text:"▲",title:"Subir"});bu.onclick=function(){moveItem(it,-1)};var bd=h("button",{type:"button",cls:"edt mv",text:"▼",title:"Descer"});bd.onclick=function(){moveItem(it,1)};
