@@ -22,7 +22,7 @@ header.top{position:sticky;top:0;z-index:5;background:var(--hd2);color:#fff;padd
 header.top h1{margin:0;font-size:17px;letter-spacing:.12em;text-transform:uppercase}
 .stats{font-size:13px;display:flex;gap:10px;align-items:center}
 .stats b{padding:2px 8px;border-radius:10px;color:#fff}
-.stats .s-ok{background:var(--ok)}.stats .s-x{background:var(--x)}.stats .s-p{background:#6b7380}
+.stats .s-ok,.stats .s-x{background:#6b7380}.stats .s-p{background:#6b7380}
 .btns{display:flex;gap:8px}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden;max-width:100%}body{overflow-x:hidden;max-width:100vw}
 .btns{flex-wrap:wrap;max-width:100%}.btn{flex:0 1 auto;white-space:nowrap}
@@ -47,10 +47,8 @@ main{max-width:1800px;margin:0 auto;padding:8px}
 .row .t{flex:1;min-width:0;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
 .sw{display:flex;gap:4px;flex:none}
 .sw button{width:38px;height:30px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--mut);font:700 14px system-ui;cursor:pointer}
-.sw .bok.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.sw .bx.on{background:var(--x);border-color:var(--x);color:#fff}
-.sw .bna.on{background:#9aa2ae;border-color:#9aa2ae;color:#fff}
-.row.rok{background:var(--okbg)}.row.rx{background:var(--xbg)}
+.sw .bok.on,.sw .bx.on,.sw .bna.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
+
 .med{break-inside:avoid;padding:4px 8px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
 .med .n{width:28px;text-align:right;color:var(--mut);font-size:12px}
 .prob ul{margin:6px 0 0;padding-left:20px}.prob li{margin:5px 0;list-style:none;margin-left:-20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.prob .cp{font:inherit;font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:30px}.prob .cp.done{background:#16a34a;color:#fff;border-color:#16a34a}.prob .none{list-style:none;margin-left:-20px;color:var(--mut)}.prob li small{color:var(--mut)}
@@ -147,7 +145,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
   <div class="edt editbar" id="editbar"><button class="btn" id="bAddChk">+ Novo bloco de conferência</button><button class="btn" id="bAddSvc">+ Novo serviço</button><button class="btn" id="bReset">Restaurar lista original</button></div>
   <div id="rest"></div>
   <div id="msg"></div>
-  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 3 · 06/12/2026</div>
+  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 4 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
@@ -737,7 +735,7 @@ function buildConf(){
  var i3=h("div",{cls:"info",style:"margin-top:8px"});
  i3.appendChild(fld("Nome do vendedor",inp(d.f,"vend")));
  top.appendChild(i1);top.appendChild(i2);top.appendChild(i3);
- $("leg").innerHTML=EDIT?"<b>Modo de edição:</b> renomeie, mude a ordem (▲ ▼), acrescente ou remova blocos e itens. Toque em <b>Concluir edição</b> ao terminar.":"Serviços: toque em <b>Sim</b> ou <b>Não</b>. Conferência: <b style=\"color:var(--ok)\">OK</b> (ok), <b style=\"color:var(--x)\">X</b> (pendente) ou <b>—</b> (não se aplica). Toque de novo para desmarcar.";
+ $("leg").innerHTML=EDIT?"<b>Modo de edição:</b> renomeie, mude a ordem (▲ ▼), acrescente ou remova blocos e itens. Toque em <b>Concluir edição</b> ao terminar.":"Serviços: toque em <b>Sim</b> ou <b>Não</b>. Conferência: <b>S</b> (sim), <b>N</b> (não) ou <b>—</b> (não se aplica). Toque de novo para desmarcar.";
  document.body.classList.toggle("editing",EDIT);
  BL.forEach(function(bl,bi){
   var sec=h("div",{cls:"sec"});
@@ -756,15 +754,15 @@ function buildConf(){
     else body=h("div",{cls:"hint",text:o.on==="n"?"Não será feito.":"Aguardando resposta."});sec.appendChild(body);}
    else sec.appendChild(h("div",{cls:"hint",text:"Serviço: Sim/Não, fornecedor e valor."}));
   }else{
-   if(!EDIT){var hd2=h("h2",{},[h("span",{text:bl.title})]);var all=h("button",{type:"button",text:"Tudo OK"});all.onclick=function(){bl.items.forEach(function(it){if(!d.chk[it.id])d.chk[it.id]="ok"});save();buildTab();};hd2.appendChild(all);sec.appendChild(hd2);}
+   if(!EDIT){var hd2=h("h2",{},[h("span",{text:bl.title})]);var all=h("button",{type:"button",text:"Tudo S"});all.onclick=function(){bl.items.forEach(function(it){if(!d.chk[it.id])d.chk[it.id]="ok"});save();buildTab();};hd2.appendChild(all);sec.appendChild(hd2);}
    bl.items.forEach(function(it,i){
     if(EDIT){var er=h("div",{cls:"row erow","data-id":it.id});er.appendChild(h("span",{cls:"n",text:i+1}));var ei=h("input",{cls:"eitem"});ei.value=it.t;ei.onchange=function(){it.t=ei.value.trim()||it.t;saveStruct();renderPend();};er.appendChild(ei);
      var bu=h("button",{type:"button",cls:"edt mv",text:"▲",title:"Subir"});bu.onclick=function(){moveItem(it,-1)};var bd=h("button",{type:"button",cls:"edt mv",text:"▼",title:"Descer"});bd.onclick=function(){moveItem(it,1)};
      var rm=h("button",{type:"button",cls:"edt rm",text:"✕",title:"Remover item"});rm.onclick=function(){if(rm.dataset.c!=="1"){rm.dataset.c="1";rm.textContent="Remover?";setTimeout(function(){rm.dataset.c="";rm.textContent="✕"},3000);return;}delete S.chk[it.id];bl.items.splice(bl.items.indexOf(it),1);changed();};
      er.appendChild(bu);er.appendChild(bd);er.appendChild(rm);sec.appendChild(er);return;}
     var r=h("div",{cls:"row"}),sw=h("div",{cls:"sw"});
-    function paint(){var v=d.chk[it.id];r.className="row"+(v==="ok"?" rok":v==="x"?" rx":"");[].forEach.call(sw.children,function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)});}
-    [["ok","OK","bok"],["x","X","bx"],["na","—","bna"]].forEach(function(o2){var b=h("button",{type:"button","data-v":o2[0],cls:o2[2],text:o2[1]});b.onclick=function(){d.chk[it.id]=d.chk[it.id]===o2[0]?"":o2[0];save();paint();stats();renderPend();};sw.appendChild(b);});
+    function paint(){var v=d.chk[it.id];r.className="row";[].forEach.call(sw.children,function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)});}
+    [["ok","S","bok"],["x","N","bx"],["na","—","bna"]].forEach(function(o2){var b=h("button",{type:"button","data-v":o2[0],cls:o2[2],text:o2[1]});b.onclick=function(){d.chk[it.id]=d.chk[it.id]===o2[0]?"":o2[0];save();paint();stats();renderPend();};sw.appendChild(b);});
     r.appendChild(h("span",{cls:"n",text:i+1}));r.appendChild(h("span",{cls:"t",text:it.t}));r.appendChild(sw);sec.appendChild(r);paint();});
    if(EDIT){var ar=h("div",{cls:"row addrow"});var ai=h("input",{cls:"eitem",placeholder:"Novo item…"});var ab=h("button",{type:"button",cls:"edt add",text:"+ Adicionar"});
     function doAdd(){var t=ai.value.trim();if(!t)return;var n={id:newId(),t:t};bl.items.push(n);LASTI=n.id;changed();}
@@ -789,7 +787,7 @@ function stats(){var d=S,st=$("stats");st.innerHTML="";
  function pill(c,t){st.appendChild(h("b",{cls:c,text:t}));}
  var ok=0,x=0,p=0,t=0;chkItems().forEach(function(it){var v=d.chk[it.id];if(v==="ok")ok++;else if(v==="x")x++;else if(v!=="na")p++;});
  svcBlocks().forEach(function(s){var o=d.svc[s.id]||{};if(o.on==="s")t+=money(o.val);});
- pill("s-ok",ok+" OK");pill("s-x",x+" pendentes");pill("s-p",p+" sem parecer");var e=$("tot");if(e)e.textContent=brl(t);}
+ pill("s-ok",ok+" S");pill("s-x",x+" N");pill("s-p",p+" sem parecer");var e=$("tot");if(e)e.textContent=brl(t);}
 function buildTab(){var y=window.scrollY;["top","secs","rest"].forEach(function(i){$(i).innerHTML=""});
  buildConf();
  setupAC("f_vei",function(){return _VL||(_VL=vehList());});
@@ -833,7 +831,7 @@ function makePdf(){
  cells([["Modelo / Marca",d.f.vei],["Placa",(d.f.placa||"").toUpperCase()],["Quilometragem",d.f.km]],3);
  cells([["Nome do cliente",d.f.cli],["Data prevista de entrega",dbr(d.f.dent)]],2);
  cells([["Nome do vendedor",d.f.vend]],1);
- function res(v){return v==="ok"?["OK",[22,163,74]]:v==="x"?["PENDENTE",[220,38,38]]:v==="na"?["N/A",[110,115,128]]:["-",[150,150,150]];}
+ function res(v){return v==="ok"?["S",[30,30,30]]:v==="x"?["N",[30,30,30]]:v==="na"?["-",[30,30,30]]:["",[30,30,30]];}
  var total=0,inSvc=false;
  function endSvc(){if(!inSvc)return;inSvc=false;need(9);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(30,30,30);doc.text("Total dos serviços: "+brl(total).replace(/\u00a0/g," "),M+CW-2,y+6,{align:"right"});y+=10;}
  BL.forEach(function(bl){
