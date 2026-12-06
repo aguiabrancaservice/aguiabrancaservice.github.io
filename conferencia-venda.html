@@ -145,7 +145,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
   <div class="edt editbar" id="editbar"><button class="btn" id="bAddChk">+ Novo bloco de conferência</button><button class="btn" id="bAddSvc">+ Novo serviço</button><button class="btn" id="bReset">Restaurar lista original</button></div>
   <div id="rest"></div>
   <div id="msg"></div>
-  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 8 · 06/12/2026</div>
+  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 9 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
@@ -727,7 +727,7 @@ function buildConf(){
  i1.appendChild(fld("Placa",inp(d.f,"placa",{up:1})));
  i1.appendChild(fld("Quilometragem",inp(d.f,"km",{mode:"numeric"})));
  var i2=h("div",{cls:"info",style:"margin-top:8px"});
- i2.appendChild(fld("Nome do cliente",inp(d.f,"cli")));
+ i2.appendChild(fld("Nome do cliente - Comprador",inp(d.f,"cli")));i2.appendChild(fld("Telefone",inp(d.f,"tel",{type:"tel",mode:"tel"})));i2.appendChild(fld("Data de venda",inp(d.f,"dven",{type:"date"})));
  i2.appendChild(fld("Data prevista de entrega",inp(d.f,"dent",{type:"date"})));
  var i3=h("div",{cls:"info",style:"margin-top:8px"});
  i3.appendChild(fld("Nome do vendedor",inp(d.f,"vend")));
@@ -823,7 +823,7 @@ function makePdf(){
  function line(){doc.setDrawColor(225,228,232);doc.setLineWidth(0.2);doc.line(M,y,M+CW,y);}
  top();
  cells([["Modelo / Marca",d.f.vei],["Placa",(d.f.placa||"").toUpperCase()],["Quilometragem",d.f.km]],3);
- cells([["Nome do cliente",d.f.cli],["Data prevista de entrega",dbr(d.f.dent)]],2);
+ cells([["Nome do cliente - Comprador",d.f.cli],["Telefone",d.f.tel],["Data de venda",dbr(d.f.dven)],["Data prevista de entrega",dbr(d.f.dent)]],4);
  cells([["Nome do vendedor",d.f.vend]],1);
  function res(v,it){var G=[22,163,74],Rd=[220,38,38];return v==="ok"?["S",bad(it,v)?Rd:G]:v==="x"?["N",bad(it,v)?Rd:G]:v==="na"?["-",[110,115,128]]:["",[30,30,30]];}
  var total=0,inSvc=false;
