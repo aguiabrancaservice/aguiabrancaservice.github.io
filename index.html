@@ -28,6 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-ap
 }
 .sec h2{justify-content:flex-start;gap:6px}.sec h2>button:first-of-type{margin-left:auto}.sec h2>button:not(.edt){min-width:66px;text-align:center}
 .clrf{font:600 13px system-ui;min-height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.clrfrow{grid-column:1/-1;display:flex;justify-content:flex-end}@media print{.clrfrow{display:none!important}}
+.colsel .clrall{margin-left:auto;font:600 13px system-ui;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 </style>
 </head>
 <body>
@@ -127,13 +128,13 @@ main{max-width:1800px;margin:0 auto;padding:8px}
     <div class="clrfrow"><button type="button" class="clrf" id="bClrF">Limpar campos</button></div>
   </div>
   <p class="leg">Toque em <b style="color:var(--ok)">OK</b> (correto), <b style="color:var(--x)">X</b> (avaria) ou <b>—</b> (não se aplica). Toque de novo para desmarcar.</p>
-  <div class="colsel" id="colsel"><span>Colunas</span><button type="button" data-c="0">Auto</button><button type="button" data-c="1">1</button><button type="button" data-c="2">2</button><button type="button" data-c="3">3</button></div>
+  <div class="colsel" id="colsel"><span>Colunas</span><button type="button" data-c="0">Auto</button><button type="button" data-c="1">1</button><button type="button" data-c="2">2</button><button type="button" data-c="3">3</button><button type="button" class="clrall" id="bClrAll">Limpar todas as colunas</button></div>
   <div id="secs"></div>
   <div class="edt editbar"><button class="btn" id="bAddSec">+ Novo bloco</button><button class="btn" id="bReset">Restaurar lista original</button></div>
   <div class="obs prob"><label style="font-size:12px;color:var(--red,#dc2626);text-transform:uppercase;font-weight:700">Avaria (itens marcados X)</label><ul id="probList"></ul></div>
   <div class="obs"><label style="font-size:12px;color:var(--mut);text-transform:uppercase">Observações gerais</label><textarea id="f_obs" placeholder="Descreva avarias, pendências, etc."></textarea></div>
   <div id="msg"></div>
-<div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Versão 14 · 06/12/2026</div>
+<div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Versão 15 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
@@ -835,7 +836,8 @@ load();
  bar.onclick=function(e){var b=e.target.closest("button");if(!b)return;var v=b.getAttribute("data-c");set(v);try{localStorage.setItem("chk_cols",v)}catch(x){}};})();
 document.getElementById("bEdit").onclick=toggleEdit;document.getElementById("bAddSec").onclick=addSection;document.getElementById("bReset").onclick=resetStruct;
 if(!S.f.data){var t=new Date();S.f.data=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);}
-bindFields();buildFuel();build();counts();updateColors();var _cf=document.getElementById("bClrF");_cf.onclick=function(){if(_cf.dataset.c!=="1"){_cf.dataset.c="1";_cf.textContent="Confirmar?";setTimeout(function(){_cf.dataset.c="";_cf.textContent="Limpar campos"},3000);return;}_cf.dataset.c="";_cf.textContent="Limpar campos";FIELDS.forEach(function(k){S.f[k]="";document.getElementById("f_"+k).value="";});S.fuel="";[].forEach.call(document.getElementById("fuel").children,function(c){c.className=""});save();updateColors();};
+bindFields();buildFuel();build();counts();updateColors();var _ca=document.getElementById("bClrAll");_ca.onclick=function(){if(_ca.dataset.c!=="1"){_ca.dataset.c="1";_ca.textContent="Confirmar?";setTimeout(function(){_ca.dataset.c="";_ca.textContent="Limpar todas as colunas"},3000);return;}_ca.dataset.c="";_ca.textContent="Limpar todas as colunas";SECS.forEach(function(sc){sc.items.forEach(function(it){if(!it.med)delete S.v[it.id]})});save();build();counts();};
+var _cf=document.getElementById("bClrF");_cf.onclick=function(){if(_cf.dataset.c!=="1"){_cf.dataset.c="1";_cf.textContent="Confirmar?";setTimeout(function(){_cf.dataset.c="";_cf.textContent="Limpar campos"},3000);return;}_cf.dataset.c="";_cf.textContent="Limpar campos";FIELDS.forEach(function(k){S.f[k]="";document.getElementById("f_"+k).value="";});S.fuel="";[].forEach.call(document.getElementById("fuel").children,function(c){c.className=""});save();updateColors();};
 (function(){var e=document.getElementById("f_vei");["input","change","blur"].forEach(function(ev){e.addEventListener(ev,updateColors)});})();
 </script>
 </body>
