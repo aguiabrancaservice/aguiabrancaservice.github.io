@@ -47,7 +47,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
 .row .t{flex:1;min-width:0;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
 .sw{display:flex;gap:4px;flex:none}
 .sw button{width:38px;height:30px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--mut);font:700 14px system-ui;cursor:pointer}
-.sw .bok.on,.sw .bx.on,.sw .bna.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.sw .bna.on{background:#9aa2ae;border-color:#9aa2ae;color:#fff}.sw button.on.g{background:var(--ok);border-color:var(--ok);color:#fff}.sw button.on.r{background:var(--x);border-color:var(--x);color:#fff}.row.rok{background:var(--okbg)}.row.rx{background:var(--xbg)}
 
 .med{break-inside:avoid;padding:4px 8px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
 .med .n{width:28px;text-align:right;color:var(--mut);font-size:12px}
@@ -145,7 +145,7 @@ main{max-width:1800px;margin:0 auto;padding:8px}
   <div class="edt editbar" id="editbar"><button class="btn" id="bAddChk">+ Novo bloco de conferência</button><button class="btn" id="bAddSvc">+ Novo serviço</button><button class="btn" id="bReset">Restaurar lista original</button></div>
   <div id="rest"></div>
   <div id="msg"></div>
-  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 4 · 06/12/2026</div>
+  <div style="text-align:center;color:var(--mut);font-size:11px;padding:14px 0 24px">Conferência de Venda · Versão 5 · 06/12/2026</div>
 </main>
 <script>/** @license
  *
@@ -622,8 +622,8 @@ var KEY="conf_v1";
 var DEF=[
  {id:"gar",type:"gar",title:"Garantia de fábrica"},
  {id:"rev",type:"svc",title:"Revisão",ex:["dat","km"]},{id:"vip",type:"svc",title:"VIP / Polimento",ex:[]},{id:"pin",type:"svc",title:"Pintura",ex:[]},{id:"pne",type:"svc",title:"Troca de pneus",ex:[]},{id:"bat",type:"svc",title:"Troca de bateria",ex:[]},{id:"mar",type:"svc",title:"Martelinho de ouro",ex:[]},{id:"par",type:"svc",title:"Troca do para-brisa",ex:[]},
- {id:"cv",type:"chk",title:"Conferência - Vendedor",items:[{id:"gar",t:"Veículo na garantia de fábrica?"},{id:"rev",t:"Necessário realizar revisão?"},{id:"pin",t:"Necessita de pintura?"},{id:"mar",t:"Necessita de martelinho?"},{id:"hig",t:"Necessita de higienização?"},{id:"pne",t:"Necessita de troca de pneus?"},{id:"man",t:"Manual e chave reserva"},{id:"car",t:"Carregador"}]}];
-var ORIG=JSON.stringify(DEF),BL=JSON.parse(ORIG),EDIT=false,SKEY="conf_struct_v2";
+ {id:"cv",type:"chk",title:"Conferência - Vendedor",items:[{id:"gar",t:"Veículo na garantia de fábrica?"},{id:"rev",t:"Necessário realizar revisão?",inv:1},{id:"pin",t:"Necessita de pintura?",inv:1},{id:"mar",t:"Necessita de martelinho?",inv:1},{id:"hig",t:"Necessita de higienização?",inv:1},{id:"pne",t:"Necessita de troca de pneus?",inv:1},{id:"man",t:"Manual e chave reserva"},{id:"car",t:"Carregador"}]}];
+var ORIG=JSON.stringify(DEF),BL=JSON.parse(ORIG),EDIT=false,SKEY="conf_struct_v3";
 try{var _st=localStorage.getItem(SKEY);if(_st){var _a=JSON.parse(_st);if(Array.isArray(_a))BL=_a;}}catch(e){}
 function saveStruct(){try{localStorage.setItem(SKEY,JSON.stringify(BL))}catch(e){}}
 function newId(){return"n"+Date.now().toString(36)+Math.floor(Math.random()*1e4);}
@@ -761,7 +761,7 @@ function buildConf(){
      var rm=h("button",{type:"button",cls:"edt rm",text:"✕",title:"Remover item"});rm.onclick=function(){if(rm.dataset.c!=="1"){rm.dataset.c="1";rm.textContent="Remover?";setTimeout(function(){rm.dataset.c="";rm.textContent="✕"},3000);return;}delete S.chk[it.id];bl.items.splice(bl.items.indexOf(it),1);changed();};
      er.appendChild(bu);er.appendChild(bd);er.appendChild(rm);sec.appendChild(er);return;}
     var r=h("div",{cls:"row"}),sw=h("div",{cls:"sw"});
-    function paint(){var v=d.chk[it.id];r.className="row";[].forEach.call(sw.children,function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)});}
+    function paint(){var v=d.chk[it.id];r.className="row"+(v==="ok"||v==="x"?(bad(it,v)?" rx":" rok"):"");[].forEach.call(sw.children,function(b){var on=b.getAttribute("data-v")===v;b.classList.toggle("on",on);b.classList.toggle("g",on&&v!=="na"&&!bad(it,v));b.classList.toggle("r",on&&v!=="na"&&bad(it,v));});}
     [["ok","S","bok"],["x","N","bx"],["na","—","bna"]].forEach(function(o2){var b=h("button",{type:"button","data-v":o2[0],cls:o2[2],text:o2[1]});b.onclick=function(){d.chk[it.id]=d.chk[it.id]===o2[0]?"":o2[0];save();paint();stats();renderPend();};sw.appendChild(b);});
     r.appendChild(h("span",{cls:"n",text:i+1}));r.appendChild(h("span",{cls:"t",text:it.t}));r.appendChild(sw);sec.appendChild(r);paint();});
    if(EDIT){var ar=h("div",{cls:"row addrow"});var ai=h("input",{cls:"eitem",placeholder:"Novo item…"});var ab=h("button",{type:"button",cls:"edt add",text:"+ Adicionar"});
@@ -779,7 +779,8 @@ function buildConf(){
  rest.appendChild(pc);rest.appendChild(obsCard());
  renderPend();
 }
-function pendItems(){var d=S,out=[];chkItems().forEach(function(it){if(d.chk[it.id]==="x")out.push(it.t);});return out;}
+function bad(it,v){return v==="ok"?!!it.inv:v==="x"?!it.inv:false;}
+function pendItems(){var d=S,out=[];chkItems().forEach(function(it){if(bad(it,d.chk[it.id]))out.push(it.t);});return out;}
 function renderPend(){var ul=$("autoPend");if(!ul)return;ul.innerHTML="";var p=pendItems();
  if(!p.length){ul.appendChild(h("li",{text:"Nenhum item marcado com X."}));return;}
  p.forEach(function(t){var cb=h("button",{type:"button",cls:"cp",text:"Copiar",title:"Copiar este item"});cb.onclick=function(){copyText(t,cb)};ul.appendChild(h("li",{},[cb,h("span",{text:t})]));});}
@@ -831,7 +832,7 @@ function makePdf(){
  cells([["Modelo / Marca",d.f.vei],["Placa",(d.f.placa||"").toUpperCase()],["Quilometragem",d.f.km]],3);
  cells([["Nome do cliente",d.f.cli],["Data prevista de entrega",dbr(d.f.dent)]],2);
  cells([["Nome do vendedor",d.f.vend]],1);
- function res(v){return v==="ok"?["S",[30,30,30]]:v==="x"?["N",[30,30,30]]:v==="na"?["-",[30,30,30]]:["",[30,30,30]];}
+ function res(v,it){var G=[22,163,74],Rd=[220,38,38];return v==="ok"?["S",bad(it,v)?Rd:G]:v==="x"?["N",bad(it,v)?Rd:G]:v==="na"?["-",[110,115,128]]:["",[30,30,30]];}
  var total=0,inSvc=false;
  function endSvc(){if(!inSvc)return;inSvc=false;need(9);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(30,30,30);doc.text("Total dos serviços: "+brl(total).replace(/\u00a0/g," "),M+CW-2,y+6,{align:"right"});y+=10;}
  BL.forEach(function(bl){
@@ -846,7 +847,7 @@ function makePdf(){
    if(o.on==="s")tag("SIM",M+52,y+4,[22,163,74]);else if(o.on==="n")tag("NÃO",M+52,y+4,[110,115,128]);else tag("-",M+52,y+4,[150,150,150]);
    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(30,30,30);lines.forEach(function(l,i){doc.text(l,M+64,y+4+i*4);});
    y+=hh;line();}
-  else{bar(bl.title);bl.items.forEach(function(it,i){need(6.5);var r=res(d.chk[it.id]);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(30,30,30);doc.text((i+1)+") "+it.t,M+2,y+4);tag(r[0],M+CW-30,y+4,r[1]);y+=6;line();});y+=2;}
+  else{bar(bl.title);bl.items.forEach(function(it,i){need(6.5);var r=res(d.chk[it.id],it);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(30,30,30);doc.text((i+1)+") "+it.t,M+2,y+4);tag(r[0],M+CW-30,y+4,r[1]);y+=6;line();});y+=2;}
  });
  endSvc();
  var fw=150,sc=fw/CW_,fh=CH_*sc;need(fh+22);bar("Figura do veículo - serviços e detalhes");
