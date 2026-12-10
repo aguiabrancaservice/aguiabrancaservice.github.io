@@ -913,5 +913,62 @@ $("bShare").onclick=function(){exportPdf("share")};
 buildTab();
 
 </script>
+<!-- campos obrigatorios + Trello -->
+<style>.reqerr{color:#dc2626;font:600 12px system-ui;margin-top:3px}.info input.bad{border-color:#dc2626!important;box-shadow:0 0 0 2px rgba(220,38,38,.2)}.req-star{color:#dc2626;margin-left:2px}
+#trbox{margin:0 0 8px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-size:14px}#trbox summary{cursor:pointer;font-weight:700}#trbox input{display:block;width:100%;margin:6px 0;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}#trbox button{margin-right:8px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}#trmsg{margin-top:8px;font-weight:700}
+@media print{.reqerr,#trbox{display:none!important}}</style>
+<script>
+(function(){
+var REQ=[["vei","Modelo / Marca"],["placa","Placa"],["km","Quilometragem"],["cli","Nome do cliente - Comprador"],["tel","Telefone"],["dven","Data de venda"],["dent","Data prevista de entrega"],["vend","Nome do vendedor"]];
+var BOARD="6b030c44979a3246a52dfde5",API="https://api.trello.com/1/",STORE="chk_trello";
+function el(tag,props,parent){var e=document.createElement(tag);for(var k in props)e[k]=props[k];if(parent)parent.appendChild(e);return e;}
+function wrapOf(label){return [].filter.call(document.querySelectorAll(".info > div"),function(d){var l=d.querySelector("label");return l&&l.textContent.replace(/\s*\*$/,"").trim()===label;})[0];}
+function clearErr(w){var e=w.querySelector(".reqerr");if(e)e.remove();var i=w.querySelector("input");if(i)i.classList.remove("bad");}
+function markReq(){REQ.forEach(function(r){var w=wrapOf(r[1]);if(!w)return;var l=w.querySelector("label");if(!l.querySelector(".req-star"))el("span",{className:"req-star",textContent:"*"},l);});}
+function checkReq(){var miss=[],first=null;REQ.forEach(function(r){var w=wrapOf(r[1]),i=w&&w.querySelector("input");if(w)clearErr(w);
+ if(String((i&&i.value)||S.f[r[0]]||"").trim())return;miss.push(r[1]);if(!i)return;el("div",{className:"reqerr",textContent:"Preencha este campo: "+r[1]},w);i.classList.add("bad");first=first||i;});
+ if(first){first.scrollIntoView({block:"center",behavior:"smooth"});first.focus({preventScroll:true});}return miss;}
+function onInput(ev){var w=ev.target.closest&&ev.target.closest(".info > div");if(w&&String(ev.target.value||"").trim())clearErr(w);}
+document.addEventListener("input",onInput);document.addEventListener("change",onInput);
+
+function creds(){try{return JSON.parse(localStorage.getItem(STORE))||null}catch(e){return null}}
+var main=document.querySelector("main"),box=el("details",{id:"trbox"}),sum=el("summary",{},box);main.insertBefore(box,main.firstChild);
+el("div",{textContent:"Digite a chave e o token do Trello. Eles ficam salvos só neste aparelho."},box);
+var help=el("a",{href:"https://trello.com/power-ups/admin",target:"_blank",rel:"noopener",textContent:"Onde pegar a chave"},box);
+var key=el("input",{placeholder:"Chave (API key)",autocomplete:"off"},box);
+var auth=el("a",{target:"_blank",rel:"noopener",textContent:"Gerar o token desta chave"},box);auth.style.display="none";
+var tok=el("input",{type:"password",placeholder:"Token",autocomplete:"off"},box);
+key.oninput=function(){var k=key.value.trim();auth.style.display=k?"":"none";auth.href="https://trello.com/1/authorize?expiration=never&name=Conferencia%20de%20Venda&scope=read,write&response_type=token&key="+encodeURIComponent(k);};
+var bs=el("button",{type:"button",textContent:"Salvar"},box),bd=el("button",{type:"button",textContent:"Desconectar"},box);
+var msg=el("div",{id:"trmsg"},main);main.insertBefore(msg,box.nextSibling);
+function tr(t,bad){msg.textContent=t;msg.style.color=bad?"#dc2626":"var(--ok)";}
+function paint(){sum.textContent=creds()?"Trello conectado neste aparelho":"Conectar o Trello neste aparelho";}
+bs.onclick=function(){if(!key.value.trim()||!tok.value.trim()){tr("Preencha a chave e o token.",true);return;}
+ try{localStorage.setItem(STORE,JSON.stringify({key:key.value.trim(),token:tok.value.trim()}))}catch(e){tr("Este navegador não permitiu salvar.",true);return;}
+ key.value=tok.value="";auth.style.display="none";box.open=false;paint();tr("Trello conectado.");};
+bd.onclick=function(){localStorage.removeItem(STORE);paint();tr("Trello desconectado deste aparelho.");};
+paint();
+
+async function call(method,path,params){var c=creds(),q=new URLSearchParams(Object.assign({key:c.key,token:c.token},params));
+ var r=await fetch(API+path+"?"+q,{method:method});if(!r.ok)throw new Error(r.status===401?"chave ou token inválido":"erro "+r.status);return r.json();}
+async function sync(){
+ var plate=String(S.f.placa||"").toUpperCase().replace(/[^A-Z0-9]/g,""),dent=String(S.f.dent||"");
+ if(!creds()){tr("Trello não conectado neste aparelho: a data de entrega NÃO foi para o card. PDF gerado normalmente.",true);return;}
+ if(!plate||!/^\d{4}-\d{2}-\d{2}$/.test(dent)){tr("Trello: placa ou data inválida.",true);return;}
+ tr("Atualizando o card no Trello…");
+ try{
+  var qs=[plate,plate.slice(0,3)+"-"+plate.slice(3)],hits=[];
+  for(var i=0;i<qs.length&&!hits.length;i++){var r=await call("GET","search",{query:qs[i],idBoards:BOARD,modelTypes:"cards",card_fields:"name,closed",cards_limit:20});
+   hits=(r.cards||[]).filter(function(c){return !c.closed&&c.name.toUpperCase().replace(/[^A-Z0-9]/g,"").indexOf(plate)>=0;});}
+  if(!hits.length){tr("Trello: card da placa "+plate+" não encontrado. PDF gerado normalmente.",true);return;}
+  await call("PUT","cards/"+hits[0].id,{due:dent+"T20:00:00.000Z"});
+  tr("Trello: entrega em "+dent.split("-").reverse().join("/")+" às 17h definida no card "+hits[0].name+".");
+ }catch(e){tr("Trello: não foi possível atualizar o card ("+e.message+"). PDF gerado normalmente.",true);}
+}
+var oldExport=exportPdf;
+exportPdf=function(mode){var miss=checkReq();if(miss.length){say("Preencha os campos obrigatórios para baixar o PDF: "+miss.join(", ")+".",true);return;}sync();return oldExport(mode);};
+var oldBuild=buildTab;buildTab=function(){oldBuild.apply(this,arguments);markReq();};markReq();
+})();
+</script>
 </body>
 </html>
